@@ -1,53 +1,33 @@
 # Telegram Message Sender
 
-A small Python CLI for sending a text message to a Telegram chat using the official Bot API.
+A small Windows desktop app for sending text messages to a Telegram chat using the official Bot API.
 
 ## Requirements
 
-- Python 3.10+
+- Python 3.10+ from python.org (includes Tkinter)
 - A Telegram bot token from [@BotFather](https://t.me/BotFather)
-- The target chat ID (or channel username where the bot is allowed to post)
+- The target chat ID (or a group/channel ID where the bot is allowed to post)
 
-## Setup
+## Start the desktop app
 
-Copy `.env.example` to `.env` and fill in the values:
+1. Download or clone this repository to your PC.
+2. Double-click `启动发送器.bat`.
+3. Enter your Bot Token, Chat ID, and message.
+4. Click **发送**. Click **保存配置** to keep the credentials in the local `.env` file for next time.
 
-```env
-TELEGRAM_BOT_TOKEN=123456:replace_me
-TELEGRAM_CHAT_ID=123456789
-```
-
-Keep `.env` private. It is ignored by Git.
-
-## Send a message
-
-Windows CMD:
-
-```cmd
-copy .env.example .env
-notepad .env
-python send_message.py "Hello from Say-hello!"
-```
-
-PowerShell:
-
-```powershell
-Copy-Item .env.example .env
-notepad .env
-python .\send_message.py "Hello from Say-hello!"
-```
-
-The script uses Python's standard library and has no third-party dependencies. It sends one message per run and prints Telegram's response status.
+The app uses Python's standard library and has no third-party dependencies. You can also use `python send_message.py "message"` if you prefer the command line.
 
 ## Find the chat ID
 
-Start a conversation with your bot and send it a message. Then open:
+Start a conversation with your bot and send it a message. Open this address locally, replacing the placeholder with your token:
 
 `https://api.telegram.org/bot<YOUR_BOT_TOKEN>/getUpdates`
 
-Find the `message.chat.id` value. Never share the token or commit it to GitHub.
+Find the `message.chat.id` value. Never share the token or commit it to GitHub. If the result is empty, send another message to the bot and refresh.
 
-## Notes
+## Security
 
-- The bot must be allowed to message the target chat. For groups or channels, add the bot and grant the needed permission.
+- `.env` is ignored by Git and stays on your PC.
+- If a token was shared publicly, revoke it with @BotFather and use a new token.
+- The bot must be allowed to message the target chat. For groups/channels, add it and grant the needed permission.
 - Telegram Bot API calls go to `api.telegram.org`.
